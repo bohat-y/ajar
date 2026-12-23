@@ -287,7 +287,7 @@ source-install-signed: source-stage
 # Probe the installed binary on a disposable copy. No compiler, app launch,
 # privacy preflight or install is needed to test the user's login keychain.
 source-signing-check: UPDATE_STAGE := $(SOURCE_APP)
-install-signed install-adhoc auto-install-signed source-install-signed source-signing-check:
+install-signed install-adhoc auto-install-signed source-install-signed source-signing-check ajar-install-signed:
 	@set -e; temp=$$(mktemp -d build/update-XXXXXX); name="$(notdir $(UPDATE_STAGE))"; \
 	new="$$temp/$$name"; saved="$$temp/saved/$$name"; live="$(UPDATE_LIVE)"; \
 	trap 'if [[ ! -d "$$temp/saved" ]]; then rm -rf "$$temp"; fi' EXIT; \

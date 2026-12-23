@@ -11,7 +11,7 @@ Draw a region on each desktop. Each person sees a live, rotatable view of the ot
 Use Xcode with the macOS SDK and Metal compiler. The Makefile builds for the current Mac’s architecture. Run these commands from this directory.
 
 ```sh
-make -j 2 test ajar-check
+make -j 2 test ajar-package-check
 make ajar-sign
 open build/Ajar.app
 ```
@@ -36,6 +36,8 @@ open build/Ajar.app
 | 0.2 | Planned | Verify selection, window movement, live resize latency and disconnect recovery across macOS 15 and 26. |
 | Two physical Macs | Planned | Pair over a LAN without VMShare, revoke access and reject stale input. |
 | Public download | Pending | Validate a notarized build on a clean Mac and document measured compatibility. |
+
+See the [release checklist](Ajar/Release.md) for CI, development signing, VM testing and notarization.
 
 ## Code and evidence
 
