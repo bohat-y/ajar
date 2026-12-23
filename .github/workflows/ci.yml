@@ -3,34 +3,39 @@ on:
   push:
   pull_request:
   workflow_dispatch:
+    inputs:
+      runner:
+        description: macOS runner
+        type: choice
+        default: macos-15
+        options: [macos-15, macos-15-intel]
 
 permissions:
   contents: read
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   macos:
-    name: ${{ matrix.check }}
-    runs-on: macos-15
+    name: Tests, build and package
+    runs-on: ${{ inputs.runner || 'macos-15' }}
     timeout-minutes: 15
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - check: Tests
-            target: test
-          - check: Build
-            target: ajar-check
-          - check: Package
-            target: ajar-package-check
     env:
       DEVELOPER_DIR: /Applications/Xcode_16.4.app/Contents/Developer
     steps:
       - uses: actions/checkout@v6
         with:
           persist-credentials: false
-      - run: make -j 2 ${{ matrix.target }}
+      - name: Tests
+        run: make -j 2 test
+      - name: Build
+        run: make -j 2 ajar-check
+      - name: Package
+        run: make ajar-package-check
       - name: Match the version tag to the packaged app
-        if: matrix.check == 'Package' && github.ref_type == 'tag' && startsWith(github.ref_name, 'v')
+        if: github.ref_type == 'tag' && startsWith(github.ref_name, 'v')
         run: |
           version=$(plutil -extract CFBundleShortVersionString raw build/staged/Ajar.app/Contents/Info.plist)
           test "$GITHUB_REF_NAME" = "v$version"
