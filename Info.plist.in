@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<plist version="1.0"><dict>
+<key>CFBundleName</key><string>@NAME@</string>
+<key>CFBundleExecutable</key><string>@NAME@</string>
+<key>CFBundleIdentifier</key><string>local.portalprobe.@NAME@</string>
+<key>CFBundlePackageType</key><string>APPL</string>
+<key>LSMinimumSystemVersion</key><string>@MIN_OS@</string>
+<key>NSHighResolutionCapable</key><true/>
+</dict></plist>

@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portal · App icon studies</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f9f9fb;color:#171720;font:16px/1.45 system-ui,-apple-system,sans-serif}
+main{width:min(1200px,93%);margin:clamp(28px,6vw,92px) auto}
+header,footer,nav{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+h1{font-size:clamp(30px,5vw,56px);letter-spacing:-.058em;margin:0;font-weight:650}
+h2{font-size:21px;letter-spacing:-.036em;font-weight:600;margin:18px 0 3px}
+p{margin:0;color:#575762;font-size:15px}
+small{font-size:12px;letter-spacing:.07em;color:#686875;font-weight:550}
+button{color:inherit;font:inherit;font-weight:550;font-size:14px;min-width:52px;padding:8px 11px;background:transparent;border:0;border-radius:7px;cursor:pointer}
+button[aria-pressed=true]{background:white;box-shadow:0 1px 5px #21213121}
+nav{padding:4px;background:#eaeaf0;gap:0;border-radius:10px}
+section{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,2vw,26px);margin:36px 0 55px}
+figure{margin:0}
+figure a{display:grid;place-items:center;aspect-ratio:1/1;border-radius:18px;background:#ededf1;overflow:hidden}
+img{display:block;width:var(--size,100%);height:auto;max-width:100%}
+h2 small{margin-right:8px;font-variant-numeric:tabular-nums}
+footer{padding-top:18px;border-top:1px solid #dcdce4;font-size:13px;color:#686875}
+footer a{color:inherit}
+@media(max-width:800px){section{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:30px}h2{font-size:19px}}
+</style>
+<main>
+<header>
+<div><small>APP ICON STUDIES</small><h1>Portal</h1></div>
+<nav aria-label="Preview size in pixels"><button aria-pressed="false">16</button><button aria-pressed="false">32</button><button aria-pressed="false">64</button><button aria-pressed="false">128</button><button aria-pressed="true">Full</button></nav>
+</header>
+<section aria-label="Four designs">
+<figure>
+<a href="01-reach.png" aria-label="Open Reach at full resolution"><img width="1254" height="1254" src="01-reach.png" alt="A cursor passes through a tilted glass frame."></a>
+<figcaption><h2><small>01</small>Reach</h2><p>A cursor passes through a tilted glass frame.</p></figcaption>
+</figure>
+<figure>
+<a href="02-overlap.png" aria-label="Open Overlap at full resolution"><img width="1254" height="1254" src="02-overlap.png" alt="Blue and orange glass panes intersect around a clear opening."></a>
+<figcaption><h2><small>02</small>Overlap</h2><p>Two panes of glass frame one shared window.</p></figcaption>
+</figure>
+<figure>
+<a href="03-tandem.png" aria-label="Open Tandem at full resolution"><img width="1254" height="1254" src="03-tandem.png" alt="Two people work together, each with a cursor."></a>
+<figcaption><h2><small>03</small>Tandem</h2><p>Two people work together, each with a cursor.</p></figcaption>
+</figure>
+<figure>
+<a href="04-elsewhere.png" aria-label="Open Elsewhere at full resolution"><img width="1254" height="1254" src="04-elsewhere.png" alt="A window opens onto another world."></a>
+<figcaption><h2><small>04</small>Elsewhere</h2><p>A window opens onto another world.</p></figcaption>
+</figure>
+</section>
+<footer><span>Choose a size to compare the icons. Click any design to open the full image.</span><a href="Prompts.md">Generation prompts</a></footer>
+</main>
+<script>
+const controls=document.querySelectorAll('button')
+controls.forEach(b=>b.onclick=()=>{
+  const size=b.textContent
+  document.documentElement.style.setProperty('--size',size==='Full'?'100%':size+'px')
+  controls.forEach(other=>other.setAttribute('aria-pressed',String(other===b)))
+})
+</script>
+</html>

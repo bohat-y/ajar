@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<title>Safari · Local pointer test</title>
+<style>
+  :root { color-scheme: light; font: 16px -apple-system, sans-serif; background: #e9f0f3; color: #172f43 }
+  main { margin: 4vh 5vw; padding: 22px; background: white; border-radius: 14px; max-width: 550px }
+  h1 { margin: 0 0 8px; font-size: 23px }
+  p { margin: 8px 0 16px }
+  textarea { font: 22px/1.65 Menlo, monospace; box-sizing: border-box; padding: 9px;
+             width: 100%; color: #172f43; border: 1px solid #708196; border-radius: 6px; resize: none }
+  button, a { display: inline-block; font: inherit; margin: 10px 12px 12px 0; padding: 8px 16px;
+              background: #1c5673; border: 0; border-radius: 6px; color: white }
+  output { display: block; font: 14px/1.65 Menlo, monospace; white-space: pre-wrap }
+  #landed { color: #455369 }
+  #landed:target { background: #b1f1cc; color: #142d1c }
+  #page { margin: 14px 0 6px; font-size: 22px; line-height: 1.65 }
+  #pageCount { color: #1c5673; user-select: none }
+  #motion { margin: 4px 0 12px; user-select: none }
+  #track { height: 8px; background: #e4edf4; border-radius: 6px; margin: 9px 0 6px }
+  #track::before { content: ''; display: block; width: 10%; height: 100%; background: #066fca;
+                    border-radius: inherit; animation: sweep 2s steps(20) infinite alternate }
+  @keyframes sweep { to { transform: translateX(900%) } }
+  #motion.paused #track::before { animation-play-state: paused }
+  #elapsed { color: #1c5673; font-variant-numeric: tabular-nums }
+</style>
+<main>
+<h1>Safari pointer test</h1>
+<p id="page">Select the word <strong>orbit</strong> on this line.</p>
+<output id="pageCount">Page selection length 0</output>
+<p>In the editor below, select the word “bravo”.</p>
+<div id="motion" hidden>
+  <strong>Include this blue marker and the editor in the crop.</strong>
+  <div id="track"></div>
+  <output id="elapsed" aria-live="off"></output>
+</div>
+<textarea id="field" rows="3" spellcheck="false" autocorrect="off" autofocus aria-label="Test text">alpha bravo charlie
+delta echo foxtrot
+golf hotel india</textarea>
+<button id="button" type="button">Press me</button>
+<a id="link" href="#landed">Follow link</a>
+<span id="landed">Landing point</span>
+<output id="report"></output>
+<button id="pause" type="button" hidden>Pause marker</button>
+</main>
+<script>
+  // Observe ordinary browser behaviour. Never set focus, selection or pointer position.
+  const field = document.getElementById('field')
+  const report = document.getElementById('report')
+  const page = document.getElementById('page')
+  const pageCount = document.getElementById('pageCount')
+  // Only the VM diagnostic copy animates. Ordinary Safari tests stay static.
+  if (location.pathname.endsWith('/PortalDrag.html')) {
+    const motion = document.getElementById('motion')
+    const elapsed = document.getElementById('elapsed')
+    const pause = document.getElementById('pause')
+    motion.hidden = pause.hidden = false
+    document.querySelector('h1').textContent = 'Portal window drag test'
+    function tick() {
+      if (!motion.classList.contains('paused')) {
+        elapsed.textContent = 'Live ' + (performance.now() / 1000).toFixed(1) + ' s   •   ⌥ drag inside the portal to move Safari'
+      }
+    }
+    pause.addEventListener('click', () => {
+      const paused = motion.classList.toggle('paused')
+      pause.textContent = paused ? 'Resume marker' : 'Pause marker'
+      if (paused) elapsed.textContent = 'Paused • test idle capture'
+      else tick()
+    })
+    setInterval(tick, 200)
+    tick()
+  }
+  let down = 0, drag = 0, up = 0, buttons = 0, links = 0
+  function display() {
+    const selection = document.getSelection()
+    const onPage = selection && page.contains(selection.anchorNode) && page.contains(selection.focusNode)
+    const pageStatus = 'Page selection length ' + (onPage ? selection.toString().length : 0)
+    if (pageCount.textContent !== pageStatus) pageCount.textContent = pageStatus
+    const start = field.selectionStart, end = field.selectionEnd
+    const status = [
+      'Editor ' + start + '…' + end + '   Length ' + (end - start),
+      'Pointer down ' + down + '   Drag ' + drag + '   Up ' + up,
+      'Button ' + buttons + '   Link ' + links
+    ].join('\n')
+    if (report.textContent !== status) report.textContent = status
+  }
+  document.addEventListener('pointerdown', () => { down++; display() })
+  document.addEventListener('pointermove', e => { if (e.buttons & 1) { drag++; display() } })
+  document.addEventListener('pointerup', () => { up++; display() })
+  document.getElementById('button').addEventListener('click', () => { buttons++; display() })
+  document.getElementById('link').addEventListener('click', () => { links++; display() })
+  setInterval(display, 80)
+  display()
+</script>
+</html>

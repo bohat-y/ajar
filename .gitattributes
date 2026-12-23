@@ -1,0 +1,2 @@
+# Spaces in the attributed text fixture separate words across formatting runs.
+ReachTest.rtf -whitespace

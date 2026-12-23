@@ -1,0 +1,15 @@
+build/
+logs/
+*.mov
+.DS_Store
+*.log
+*.invite
+*.ticket
+*.cer
+*.key
+*.p12
+*.p8
+*.pem
+*.mobileprovision
+*.provisionprofile
+.env*
