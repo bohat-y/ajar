@@ -1,4 +1,4 @@
-name: Ajar preview
+name: CI
 on:
   push:
   pull_request:
@@ -9,18 +9,28 @@ permissions:
 
 jobs:
   macos:
-    name: ${{ matrix.target }}
+    name: ${{ matrix.check }}
     runs-on: macos-15
     timeout-minutes: 15
     strategy:
       fail-fast: false
       matrix:
-        target: [test, ajar-package-check]
+        include:
+          - check: Tests
+            target: test
+          - check: Build
+            target: ajar-check
+          - check: Package
+            target: ajar-package-check
     env:
       DEVELOPER_DIR: /Applications/Xcode_16.4.app/Contents/Developer
     steps:
       - uses: actions/checkout@v6
         with:
           persist-credentials: false
-      - run: xcodebuild -version
       - run: make -j 2 ${{ matrix.target }}
+      - name: Match the version tag to the packaged app
+        if: matrix.check == 'Package' && github.ref_type == 'tag' && startsWith(github.ref_name, 'v')
+        run: |
+          version=$(plutil -extract CFBundleShortVersionString raw build/staged/Ajar.app/Contents/Info.plist)
+          test "$GITHUB_REF_NAME" = "v$version"
